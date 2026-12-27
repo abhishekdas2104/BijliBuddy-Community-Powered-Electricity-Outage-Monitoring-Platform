@@ -69,7 +69,7 @@ BijliBuddy centralizes community outage reporting into structured, deduplicated 
 | :--- | :--- |
 | **Frontend** | React.js (v18), Vite, JavaScript (ES6+), Tailwind CSS, React Router DOM, Axios, Lucide React, Recharts, React Leaflet, Leaflet, Socket.IO Client |
 | **Backend** | Node.js, Express.js, JavaScript, Mongoose, JSON Web Tokens (`jsonwebtoken`), `bcryptjs`, `multer`, Socket.IO, `cors`, `dotenv` |
-| **Database** | MongoDB (supports MongoDB Atlas cloud or local MongoDB Community Server) |
+| **Database** | MongoDB Atlas (cloud database) |
 | **Testing & Tooling** | Node.js built-in test runner (`node --test`), Supertest, Postman (manual API testing), Chrome DevTools |
 
 ---
@@ -84,13 +84,13 @@ flowchart LR
     React -->|REST API + JWT + Multipart Upload| Express["Express.js Server (Routes -> Controllers -> Middleware)"]
     React <-->|WebSocket Events| Socket["Socket.IO Server"]
     Express --> Mongoose["Mongoose ODM"]
-    Mongoose --> MongoDB[("MongoDB / MongoDB Atlas")]
+    Mongoose --> MongoDB[("MongoDB Atlas")]
 ```
 
 ### Request & Data Flow
 1. **Frontend (`client/`):** React pages call Axios (`client/src/services/api.js`), which attaches the JWT `Bearer` token automatically. `AuthContext.jsx` manages session state and listens to Socket.IO events (`notification:new`).
 2. **Backend (`server/`):** Express routes delegate to focused controllers (`authController`, `reportController`, `incidentController`, `notificationController`, `adminController`) guarded by `protect` and `authorizeRoles` middleware, with centralized error handling (`errorMiddleware.js`) and Multer image validation (`uploadMiddleware.js`).
-3. **Database (`MongoDB`):** Five Mongoose collections work together:
+3. **Database (`MongoDB Atlas`):** Five Mongoose collections work together:
    - `users` — Resident, field staff, and administrator accounts (hashed passwords, city, locality, unit code).
    - `reports` — Individual resident submissions, coordinates, uploaded photo path, and linked `incident` reference.
    - `incidents` — Grouped locality incidents with `reports[]`, `confirmations[]`, `assignedStaff`, `priority`, `status`, `estimatedRestoration`, and `statusHistory`.
@@ -143,7 +143,7 @@ BijliBuddy Project(MERN)/
 
 ### Prerequisites
 - **Node.js** v18+ and **npm**
-- **MongoDB** (either a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster or local MongoDB Community Server)
+- **MongoDB Atlas** (a free [MongoDB Atlas](https://www.mongodb.com/atlas) cluster)
 
 ### 1. Clone the Repository
 ```bash
@@ -168,7 +168,6 @@ MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/bijlibuddy
 JWT_SECRET=replace_with_a_strong_random_secret
 CLIENT_URL=http://localhost:5173
 ```
-*(For local MongoDB instead of Atlas, use `MONGODB_URI=mongodb://127.0.0.1:27017/bijlibuddy`.)*
 
 **Frontend (`client/.env`):**
 Copy `client/.env.example` to `client/.env`:
@@ -222,11 +221,16 @@ npm run dev:client
 ## 7. Screenshots & Short Demonstration
 
 ### Suggested Walkthrough Demonstration (5-Minute Demo Flow)
-1. **Public Landing Page (`/`):** Review live community-reported statistics, the interactive neighbourhood monitoring map, how-it-works steps, and safety advisories.
-2. **Live Outage Map (`/map`):** Filter by locality (`Model Town`, `Sarabha Nagar`, `Dugri`, `Civil Lines`, `Ferozepur Road`), category, or status (`Active` / `Resolved`) and inspect marker popups.
-3. **Resident Reporting & Grouping (`/login` → `/resident` → `/report`):** Log in as a resident, submit a 3-step outage report with a map pin and optional photo, and observe automatic grouping when matching an active incident in the same locality.
-4. **Confirmation & Timeline (`/incidents/:id` → `/my-reports` → `/notifications`):** Confirm an active incident as a neighbour, watch the confirmation count and timeline update, and inspect unread notifications.
-5. **Admin & Field Staff Operations (`/admin` → `/operations` → `/staff`):** Log in as Admin to assign a field technician, merge duplicate incidents, and inspect Recharts analytics; then log in as Field Staff to publish investigation notes and estimated restoration progress.
+1. **Public Landing Page (`/<img width="1917" height="910" alt="image" src="https://github.com/user-attachments/assets/2e659917-2cd9-4bd0-99c7-d7484f4de6b7" />
+`):** Review live community-reported statistics, the interactive neighbourhood monitoring map, how-it-works steps, and safety advisories.
+2. **Live Outage Map (`/<img width="1912" height="871" alt="image" src="https://github.com/user-attachments/assets/78678c70-8317-4f23-96fb-6e953ba77fd7" />
+`):** Filter by locality (`Model Town`, `Sarabha Nagar`, `Dugri`, `Civil Lines`, `Ferozepur Road`), category, or status (`Active` / `Resolved`) and inspect marker popups.
+3. **Resident Reporting & Grouping ( `/<img width="1917" height="906" alt="image" src="https://github.com/user-attachments/assets/2f3dc803-558e-4b7a-8fe0-083f2a56763d" />
+` → `/<img width="1917" height="905" alt="image" src="https://github.com/user-attachments/assets/2fa55466-799b-4a8d-bceb-a4dea4379d93" />
+`):** Log in as a resident, submit a 3-step outage report with a map pin and optional photo, and observe automatic grouping when matching an active incident in the same locality.
+4. **Admin & Field Staff Operations (`/<img width="1917" height="913" alt="image" src="https://github.com/user-attachments/assets/53b742cf-c3eb-49e6-bccd-40f7637586b0" />
+` → `/<img width="1917" height="906" alt="image" src="https://github.com/user-attachments/assets/424c22d9-eb1d-4745-835f-4cb3c668da1c" />
+`):** Log in as Admin to assign a field technician, merge duplicate incidents, and inspect Recharts analytics; then log in as Field Staff to publish investigation notes and estimated restoration progress.
 
 ### Demo Accounts (After Running `npm run seed`)
 Password for all seeded accounts: **`Password@123`**
@@ -243,14 +247,16 @@ Password for all seeded accounts: **`Password@123`**
 | **Resident** | `neha@bijlibuddy.in` | Ferozepur Road |
 
 ### Screenshots
-*(Capture screenshots of your running local/Atlas app into a `docs/screenshots/` folder and reference them here before pushing to GitHub:)*
+*(Capture screenshots of your running app (connected to MongoDB Atlas) into a `docs/screenshots/` folder and reference them here before pushing to GitHub:)*
 
 | View | Preview Path |
 | :--- | :--- |
-| Public Landing Page | `docs/screenshots/landing-page.png` |
+| Public Landing Page | `<img width="1917" height="910" alt="image" src="https://github.com/user-attachments/assets/57be81ea-93da-410a-bc98-cfc3f08d4df9" />
+` |
 | Live Outage Map | `docs/screenshots/live-outage-map.png` |
-| Resident Dashboard | `docs/screenshots/resident-dashboard.png` |
-| Report an Issue (3-Step Form) | `docs/screenshots/report-issue.png` |
+| Resident Dashboard | `<img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/744273a1-e61e-4418-b281-c49d10fff628" />
+` |
+| Report an Issue (3-Step Form) | `d` |
 | Incident Details & Timeline | `docs/screenshots/incident-details.png` |
 | Administrator Dashboard & Analytics | `docs/screenshots/admin-analytics.png` |
 | Field Staff Dispatch Console | `docs/screenshots/field-staff.png` |

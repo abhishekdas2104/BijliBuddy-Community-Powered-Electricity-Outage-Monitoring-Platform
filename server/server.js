@@ -17,7 +17,7 @@ dotenv.config({ path: path.join(__dirname, '.env') });
 
 function createApp() {
   const app = express();
-  const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+  const clientUrl = (process.env.CLIENT_URL || 'http://localhost:5173').replace(/\/+$/, '');
 
   app.use(
     cors({
@@ -49,7 +49,7 @@ async function startServer() {
 
   const app = createApp();
   const server = http.createServer(app);
-  const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+  const clientUrl = (process.env.CLIENT_URL || 'http://localhost:5173').replace(/\/+$/, '');
 
   const io = new Server(server, {
     cors: {

@@ -221,17 +221,13 @@ npm run dev:client
 ## 7. Screenshots & Short Demonstration
 
 ### Suggested Walkthrough Demonstration (5-Minute Demo Flow)
-1. **Public Landing Page (`/<img width="1917" height="910" alt="image" src="https://github.com/user-attachments/assets/2e659917-2cd9-4bd0-99c7-d7484f4de6b7" />
-`):** Review live community-reported statistics, the interactive neighbourhood monitoring map, how-it-works steps, and safety advisories.
-2. **Live Outage Map (`/<img width="1912" height="871" alt="image" src="https://github.com/user-attachments/assets/78678c70-8317-4f23-96fb-6e953ba77fd7" />
-`):** Filter by locality (`Model Town`, `Sarabha Nagar`, `Dugri`, `Civil Lines`, `Ferozepur Road`), category, or status (`Active` / `Resolved`) and inspect marker popups.
-3. **Resident Reporting & Grouping ( `/<img width="1917" height="906" alt="image" src="https://github.com/user-attachments/assets/2f3dc803-558e-4b7a-8fe0-083f2a56763d" />
-` → `/<img width="1917" height="905" alt="image" src="https://github.com/user-attachments/assets/2fa55466-799b-4a8d-bceb-a4dea4379d93" />
-`):** Log in as a resident, submit a 3-step outage report with a map pin and optional photo, and observe automatic grouping when matching an active incident in the same locality.
-4. **Admin & Field Staff Operations (`/<img width="1917" height="913" alt="image" src="https://github.com/user-attachments/assets/53b742cf-c3eb-49e6-bccd-40f7637586b0" />
-` → `/<img width="1917" height="906" alt="image" src="https://github.com/user-attachments/assets/424c22d9-eb1d-4745-835f-4cb3c668da1c" />
-`):** Log in as Admin to assign a field technician, merge duplicate incidents, and inspect Recharts analytics; then log in as Field Staff to publish investigation notes and estimated restoration progress.
+1. **Public Landing Page (`/`):** Review live community-reported statistics, the interactive neighbourhood monitoring map, how-it-works steps, and safety advisories.
+2. **Live Outage Map (`/map`):** Filter by locality (`Model Town`, `Sarabha Nagar`, `Dugri`, `Civil Lines`, `Ferozepur Road`), category, or status (`Active` / `Resolved`) and inspect marker popups.
+3. **Resident Reporting & Grouping (`/login` → `/resident` → `/report`):** Log in as a resident, submit a 3-step outage report with a map pin and optional photo, and observe automatic grouping when matching an active incident in the same locality.
+4. **Confirmation & Timeline (`/incidents/:id` → `/my-reports` → `/notifications`):** Confirm an active incident as a neighbour, watch the confirmation count and timeline update, and inspect unread notifications.
+5. **Admin & Field Staff Operations (`/admin` → `/operations` → `/staff`):** Log in as Admin to assign a field technician, merge duplicate incidents, and inspect Recharts analytics; then log in as Field Staff to publish investigation notes and estimated restoration progress.
 
+   
 ### Demo Accounts (After Running `npm run seed`)
 Password for all seeded accounts: **`Password@123`**
 
@@ -256,10 +252,12 @@ Password for all seeded accounts: **`Password@123`**
 | Live Outage Map | `docs/screenshots/live-outage-map.png` |
 | Resident Dashboard | `<img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/744273a1-e61e-4418-b281-c49d10fff628" />
 ` |
-| Report an Issue (3-Step Form) | `d` |
-| Incident Details & Timeline | `docs/screenshots/incident-details.png` |
-| Administrator Dashboard & Analytics | `docs/screenshots/admin-analytics.png` |
-| Field Staff Dispatch Console | `docs/screenshots/field-staff.png` |
+| Report an Issue (3-Step Form) | `<img width="1917" height="905" alt="image" src="https://github.com/user-attachments/assets/b2f52221-3ba5-4361-b881-eadac3b00f32" />
+` |
+| Administrator Dashboard & Analytics | `<img width="1917" height="913" alt="image" src="https://github.com/user-attachments/assets/b1cbd22f-d7ac-42be-b6ad-9552cb0ada90" />
+` |
+| Field Staff Dispatch Console | `<img width="1916" height="906" alt="image" src="https://github.com/user-attachments/assets/4e8e53d8-1db6-471f-80d6-d90a7e40bc4b" />
+` |
 
 ---
 

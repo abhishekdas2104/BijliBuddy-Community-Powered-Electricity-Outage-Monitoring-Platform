@@ -271,8 +271,42 @@ Password for all seeded accounts: **`Password@123`**
 
 ---
 
-## 9. Known Limitations
-
-- **Community Data Only:** Incident data and restoration estimates rely on resident reports and platform staff/admin updates rather than live electricity department feeds.
-- **Simple Grouping Heuristic:** Reports are matched by city/locality (or ~1.2 km proximity), identical category, and a 24-hour window; edge cases are handled by administrator manual merge.
-- **Local Image Storage:** Uploaded incident photographs are saved locally in `server/uploads/` rather than an external cloud object store (e.g., S3 or Cloudinary).
+## 9. AI Development Experience
+ 
+The initial application was generated with **Antigravity** and its design was then refined with AI assistance. **Code0** (CodeZero), a VS Code extension, is the tool chosen to analyse, review and test the existing code, with each result verified independently.
+ 
+**Current status:** Code0 is installed and the project is open in it. The first attempt could not run because GitHub Copilot CLI was not installed or not on the system PATH. The tasks below are **planned and not yet completed**.
+ 
+---
+ 
+## 10. Code0 Tasks
+ 
+### Task 1: Architecture analysis (read-only)
+- **Status:** Pending
+- **Prompt:** "Analyse this MERN project without changing any files. Explain the routes, controllers, models, API flow and MongoDB integration, and list unused or duplicate code."
+- **Code0 findings:** _To be added_
+- **My verification:** _To be added (manual folder inspection and API flow tracing)_
+ 
+### Task 2: Report API validation
+- **Status:** Pending
+- **Prompt:** "Review the POST /api/reports flow. Check input validation, MongoDB operations, error handling and HTTP status codes. Propose a plan before editing."
+- **Files changed:** _To be added_
+- **My verification:** _To be added (valid and invalid requests in Postman, records checked in MongoDB)_
+ 
+### Task 3: Debugging and testing incident confirmation
+- **Status:** Pending
+- **Prompt:** "Investigate incident confirmation. Check authorization and duplicate confirmations, including simultaneous requests. Write tests and fix only real bugs."
+- **Bugs found and fixed:** _To be added_
+- **My verification:** _To be added (test results and database records)_
+ 
+---
+ 
+## 11. Known Limitations
+ 
+- Data relies on residents, administrators and field staff, not live utility feeds.
+- Grouping is rule-based, so some duplicates need a manual merge.
+- Uploaded photos are stored on the server's local disk, not cloud storage.
+ 
+---
+ 
+<p align="center">Developed by <a href="https://github.com/abhishekdas2104">abhishekdas2104</a></p>

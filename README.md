@@ -249,7 +249,8 @@ Password for all seeded accounts: **`Password@123`**
 | :--- | :--- |
 | Public Landing Page | `<img width="1917" height="910" alt="image" src="https://github.com/user-attachments/assets/57be81ea-93da-410a-bc98-cfc3f08d4df9" />
 ` |
-| Live Outage Map | `docs/screenshots/live-outage-map.png` |
+| Live Outage Map | `<img width="1912" height="871" alt="image" src="https://github.com/user-attachments/assets/ceb0d8a1-2da5-4699-9ccc-0b643982d63f" />
+` |
 | Resident Dashboard | `<img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/744273a1-e61e-4418-b281-c49d10fff628" />
 ` |
 | Report an Issue (3-Step Form) | `<img width="1917" height="905" alt="image" src="https://github.com/user-attachments/assets/b2f52221-3ba5-4361-b881-eadac3b00f32" />
